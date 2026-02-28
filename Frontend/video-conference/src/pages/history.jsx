@@ -1,13 +1,8 @@
-import React, { useContext, useEffect, useState } from 'react';
-import { AuthContext } from '../contexts/AuthContext';
-import { useNavigate } from 'react-router-dom';
-import Card from '@mui/material/Card';
-import CardContent from '@mui/material/CardContent';
-import Typography from '@mui/material/Typography';
-import IconButton from '@mui/material/IconButton';
-import HomeIcon from '@mui/icons-material/Home';
-import CircularProgress from '@mui/material/CircularProgress';
-import Alert from '@mui/material/Alert';
+import React, { useContext, useEffect, useState } from "react";
+import { AuthContext } from "../contexts/AuthContext";
+import { useNavigate, Link } from "react-router-dom";
+import "../App.css";
+import "./history.css";
 
 export default function History() {
   const { getHistoryOfUser } = useContext(AuthContext);
@@ -21,7 +16,6 @@ export default function History() {
       try {
         setLoading(true);
         const history = await getHistoryOfUser();
-        console.log("History data:", history); // Debugging line
         setMeetings(history);
       } catch (err) {
         console.error("Error fetching history:", err);
@@ -37,61 +31,58 @@ export default function History() {
     try {
       const date = new Date(dateString);
       if (isNaN(date.getTime())) return "Invalid date";
-      
       const day = date.getDate().toString().padStart(2, "0");
       const month = (date.getMonth() + 1).toString().padStart(2, "0");
       const year = date.getFullYear();
       return `${day}/${month}/${year}`;
-    } catch (error) {
+    } catch (e) {
       return "Invalid date";
     }
   };
 
   if (loading) {
     return (
-      <div style={{ padding: "20px", display: "flex", justifyContent: "center" }}>
-        <CircularProgress />
+      <div className="history-page">
+        <div className="history-loading nb-card">
+          <p>Loading...</p>
+        </div>
       </div>
     );
   }
 
   if (error) {
     return (
-      <div style={{ padding: "20px" }}>
-        <IconButton onClick={() => routeTo("/home")}>
-          <HomeIcon />
-        </IconButton>
-        <Alert severity="error">{error}</Alert>
+      <div className="history-page">
+        <Link to="/home" className="nb-btn history-back">
+          ← Home
+        </Link>
+        <div className="history-error nb-card">{error}</div>
       </div>
     );
   }
 
   return (
-    <div style={{ padding: "20px" }}>
-      <IconButton onClick={() => routeTo("/home")}>
-        <HomeIcon />
-      </IconButton>
-
-      <Typography variant="h5" gutterBottom>
-        Meeting History
-      </Typography>
-
+    <div className="history-page">
+      <Link to="/home" className="nb-btn history-back">
+        ← Home
+      </Link>
+      <h1 className="history-title">Meeting History</h1>
       {meetings.length === 0 ? (
-        <Typography>No meetings yet</Typography>
+        <p className="history-empty">No meetings yet</p>
       ) : (
-        meetings.map((e, i) => (
-          <Card key={i} variant="outlined" sx={{ mb: 2 }}>
-            <CardContent>
-              <Typography sx={{ fontSize: 14 }} color="text.secondary" gutterBottom>
-                    Code: {e.meetingcode || "N/A"}
-                </Typography>
-             <Typography sx={{ mb: 1.5 }} color="text.secondary">
-                  Date: {e.Date ? formatDate(e.Date) : "Unknown date"}
-                </Typography>
-             
-            </CardContent>
-          </Card>
-        ))
+        <div className="history-list">
+          {meetings.map((e, i) => (
+            <div key={i} className="history-card nb-card">
+              <p className="history-card-code">Code: {e.meetingcode || "N/A"}</p>
+              <p className="history-card-date">
+                Date: {e.Date ? formatDate(e.Date) : "Unknown date"}
+              </p>
+              <Link to={`/${e.meetingcode}`} className="nb-btn history-card-join">
+                Join again
+              </Link>
+            </div>
+          ))}
+        </div>
       )}
     </div>
   );

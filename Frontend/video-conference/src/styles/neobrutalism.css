@@ -1,0 +1,96 @@
+/**
+ * Neo-Brutalism Design System
+ * - Bold typography, thick black borders, hard offset shadows
+ * - Vibrant colors, sharp corners, flat design
+ */
+
+:root {
+  /* Core palette */
+  --neo-black: #0c0c0c;
+  --neo-white: #fafafa;
+  --neo-cream: #fff9e6;
+  --neo-yellow: #e9ff5a;
+  --neo-orange: #ff6b35;
+  --neo-red: #ff3366;
+  --neo-blue: #4dabf7;
+  --neo-green: #51cf66;
+  --neo-pink: #ff6b9d;
+  --neo-purple: #cc5de8;
+
+  /* Semantic */
+  --neo-bg: var(--neo-cream);
+  --neo-bg-alt: var(--neo-white);
+  --neo-text: var(--neo-black);
+  --neo-text-muted: #495057;
+  --neo-primary: var(--neo-orange);
+  --neo-accent: var(--neo-yellow);
+  --neo-border: var(--neo-black);
+  --neo-border-width: 3px;
+
+  /* Hard offset shadows (no blur) */
+  --neo-shadow-sm: 2px 2px 0 var(--neo-black);
+  --neo-shadow: 4px 4px 0 var(--neo-black);
+  --neo-shadow-lg: 6px 6px 0 var(--neo-black);
+  --neo-shadow-press: 2px 2px 0 var(--neo-black);
+
+  /* Typography */
+  --neo-font: "DM Sans", "Archivo", system-ui, sans-serif;
+  --neo-font-mono: "JetBrains Mono", "Courier New", monospace;
+  --neo-weight-bold: 700;
+  --neo-weight-black: 900;
+}
+
+/* Utility classes */
+.nb-border {
+  border: var(--neo-border-width) solid var(--neo-border);
+}
+
+.nb-shadow {
+  box-shadow: var(--neo-shadow);
+}
+
+.nb-shadow-sm {
+  box-shadow: var(--neo-shadow-sm);
+}
+
+.nb-shadow-lg {
+  box-shadow: var(--neo-shadow-lg);
+}
+
+/* Pressed state for buttons */
+.nb-btn {
+  border: var(--neo-border-width) solid var(--neo-border);
+  box-shadow: var(--neo-shadow);
+  background: var(--neo-primary);
+  color: var(--neo-black);
+  font-weight: var(--neo-weight-bold);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.nb-btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: var(--neo-shadow-sm);
+}
+
+.nb-btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: none;
+}
+
+.nb-card {
+  border: var(--neo-border-width) solid var(--neo-border);
+  box-shadow: var(--neo-shadow);
+  background: var(--neo-bg-alt);
+}
+
+.nb-input {
+  border: var(--neo-border-width) solid var(--neo-border);
+  box-shadow: var(--neo-shadow-sm);
+  background: var(--neo-white);
+  font-weight: 500;
+}
+
+.nb-input:focus {
+  outline: none;
+  box-shadow: var(--neo-shadow-sm), 0 0 0 2px var(--neo-accent);
+}

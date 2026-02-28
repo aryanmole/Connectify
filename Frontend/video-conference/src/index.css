@@ -1,15 +1,19 @@
-*{
+@import "./styles/neobrutalism.css";
+
+* {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
+
 body {
-  font-family: Arial, sans-serif;
+  font-family: var(--neo-font);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  background: var(--neo-bg);
+  color: var(--neo-text);
 }
 
-code{
-  font-family: 'Courier New', Courier, monospace;
- 
+code {
+  font-family: var(--neo-font-mono);
 }

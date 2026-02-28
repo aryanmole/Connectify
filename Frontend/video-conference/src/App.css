@@ -1,144 +1,247 @@
+/* ========== LANDING PAGE - Neo-Brutalism ========== */
 .landingPageContainer {
-    width: 100vw;
-    height: 100vh;
-    background: url("/background.png") no-repeat;
-    background-size: cover;
-    color: white;
+  width: 100vw;
+  min-height: 100vh;
+  background: var(--neo-cream);
+  color: var(--neo-black);
+  border-bottom: var(--neo-border-width) solid var(--neo-black);
 }
 
-.landingPageContainer nav{
-   padding-inline: 1.2rem;
-   padding-block: 1.6rem;
-   display: flex;
-   justify-content: space-between;
-    align-items: center;
-  
+.landingPageContainer nav {
+  padding: 1.2rem 1.6rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: var(--neo-border-width) solid var(--neo-black);
+  background: var(--neo-white);
+  box-shadow: var(--neo-shadow-sm);
 }
 
-.landingPageContainer nav h2{
-    font-size: 1.8rem;
-    font-weight: 600;
+.landingPageContainer nav h2 {
+  font-size: 1.5rem;
+  font-weight: var(--neo-weight-black);
+  letter-spacing: -0.02em;
 }
 
-.landingPageContainer nav .navList{
-    display: flex;
-    gap: 1.6rem;
-      cursor: pointer;
+.landingPageContainer nav .navList {
+  display: flex;
+  gap: 1.2rem;
+  align-items: center;
+  cursor: pointer;
 }
 
-.landingMainContainer{
-    display: flex;
-    justify-content: space-between;
-    padding-inline: 3rem;
-    height: 80vh;
-    align-items: center;
-}
-.landingMainContainer > div:nth-child(1){
-    font-size: 1.8rem;
+.landingPageContainer nav .navList p {
+  font-weight: 700;
+  padding: 0.5rem 0.75rem;
+  border: var(--neo-border-width) solid var(--neo-black);
+  box-shadow: var(--neo-shadow-sm);
+  background: var(--neo-white);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
 }
 
-.landingMainContainer > div:nth-child(1) div[role='button']{
-    background-color: #eb8e0d;
-    padding: 1rem;
-    width:fit-content;
-    border-radius: 20px;
-    margin-top: 1.9rem;
+.landingPageContainer nav .navList p:hover {
+  transform: translate(2px, 2px);
+  box-shadow: none;
 }
 
-.landingMainContainer > div:nth-child(1) div[role='button'] a {
-    text-decoration: none;
-    color: white;
-    font-size: 1.8rem;
+.landingPageContainer nav .navList a,
+.landingPageContainer nav .navList button {
+  text-decoration: none;
+  color: var(--neo-black);
+  font-weight: 700;
+  font-family: var(--neo-font);
+  padding: 0.5rem 1rem;
+  border: var(--neo-border-width) solid var(--neo-black);
+  box-shadow: var(--neo-shadow);
+  background: var(--neo-yellow);
+  cursor: pointer;
+  font-size: 1rem;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
 }
 
-.landingMainContainer > div:nth-child(2) img{
-    height: 70vh;
-    width: auto;
+.landingPageContainer nav .navList button:hover,
+.landingPageContainer nav .navList a:hover {
+  transform: translate(4px, 4px);
+  box-shadow: none;
 }
 
+.landingMainContainer {
+  display: flex;
+  justify-content: space-between;
+  padding: 3rem;
+  min-height: calc(100vh - 80px);
+  align-items: center;
+  gap: 2rem;
+}
+
+.landingMainContainer > div:nth-child(1) {
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  max-width: 600px;
+}
+
+.landingMainContainer > div:nth-child(1) h1 {
+  font-weight: var(--neo-weight-black);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  margin-bottom: 1rem;
+}
+
+.landingMainContainer > div:nth-child(1) p {
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--neo-text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.landingMainContainer > div:nth-child(1) .nb-cta {
+  display: inline-block;
+  background: var(--neo-orange);
+  padding: 1rem 1.5rem;
+  border: var(--neo-border-width) solid var(--neo-black);
+  box-shadow: var(--neo-shadow);
+  margin-top: 0.5rem;
+  text-decoration: none;
+  color: var(--neo-black);
+  font-size: 1.25rem;
+  font-weight: var(--neo-weight-black);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.landingMainContainer > div:nth-child(1) .nb-cta:hover {
+  transform: translate(4px, 4px);
+  box-shadow: none;
+}
+
+.landingMainContainer > div:nth-child(2) img {
+  max-height: 70vh;
+  width: auto;
+  border: var(--neo-border-width) solid var(--neo-black);
+  box-shadow: var(--neo-shadow-lg);
+}
+
+/* ========== NAV BAR (Home) - Neo-Brutalism ========== */
 .navBar {
   width: 100%;
-  height: 60px;
-  background-color: #1976d2; /* MUI primary blue */
+  padding: 0 1.5rem;
+  height: 64px;
+  background: var(--neo-yellow);
+  border-bottom: var(--neo-border-width) solid var(--neo-black);
+  box-shadow: var(--neo-shadow-sm);
   display: flex;
-  justify-content: space-between; /* pushes children left & right */
+  justify-content: space-between;
   align-items: center;
-  padding: 0 25px;
-  color: white;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  color: var(--neo-black);
 }
 
 .navBar h2 {
   margin: 0;
-  font-size: 20px;
-  font-weight: 600;
+  font-size: 1.35rem;
+  font-weight: var(--neo-weight-black);
+  letter-spacing: -0.02em;
 }
 
-/* Right section (History + Logout) */
 .navActions {
   display: flex;
   align-items: center;
-  gap: 15px;
+  gap: 0.75rem;
 }
 
-.navBar .MuiIconButton-root {
-  color: white;
-  display: flex;
-  flex-direction: column;
+.navBar .navActions a,
+.navBar .navActions button {
+  font-family: var(--neo-font);
+  font-weight: 700;
+  padding: 0.5rem 1rem;
+  border: var(--neo-border-width) solid var(--neo-black);
+  box-shadow: var(--neo-shadow-sm);
+  background: var(--neo-white);
+  color: var(--neo-black);
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+  display: inline-flex;
   align-items: center;
+  gap: 0.35rem;
 }
 
-.navBar p {
-  margin: 0;
-  font-size: 12px;
+.navBar .navActions a:hover,
+.navBar .navActions button:hover {
+  transform: translate(2px, 2px);
+  box-shadow: none;
 }
 
-.navBar button {
-  color: white;
-  border: 1px solid white;
-  padding: 5px 12px;
-  border-radius: 6px;
-  transition: all 0.3s ease;
+.navBar .navActions .nb-logout {
+  background: var(--neo-red);
+  color: var(--neo-white);
 }
 
-.navBar button:hover {
-  background-color: rgba(255,255,255,0.15);
-}
-/* Meet Container */
+/* ========== MEET CONTAINER (Home) - Neo-Brutalism ========== */
 .meetContainer {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  height: calc(100vh - 60px);
-  padding: 40px;
-  gap: 40px;
+  min-height: calc(100vh - 64px);
+  padding: 2rem;
+  gap: 2rem;
 }
 
-/* Left Panel */
 .leftPanel {
   flex: 1;
-  background: white;
-  padding: 40px;
-  border-radius: 12px;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  background: var(--neo-white);
+  padding: 2.5rem;
+  border: var(--neo-border-width) solid var(--neo-black);
+  box-shadow: var(--neo-shadow);
 }
 
 .leftPanel h2 {
-  font-size: 22px;
-  margin-bottom: 20px;
-  color: #222;
+  font-size: 1.5rem;
+  font-weight: var(--neo-weight-black);
+  margin-bottom: 1.5rem;
+  color: var(--neo-black);
+  letter-spacing: -0.02em;
+}
+
+.leftPanel .nb-input-wrap {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  align-items: stretch;
+}
+
+.leftPanel .nb-input-wrap input {
+  flex: 1;
+  min-width: 200px;
+  padding: 0.75rem 1rem;
+  border: var(--neo-border-width) solid var(--neo-black);
+  box-shadow: var(--neo-shadow-sm);
+  font-family: var(--neo-font);
+  font-size: 1rem;
   font-weight: 500;
 }
 
-.leftPanel .MuiTextField-root {
-  flex: 1;
+.leftPanel .nb-input-wrap input:focus {
+  outline: none;
+  box-shadow: var(--neo-shadow-sm), 0 0 0 2px var(--neo-yellow);
 }
 
-.leftPanel button {
-  padding: 10px 20px;
+.leftPanel .nb-join-btn {
+  padding: 0.75rem 1.5rem;
+  border: var(--neo-border-width) solid var(--neo-black);
+  box-shadow: var(--neo-shadow);
+  background: var(--neo-orange);
+  color: var(--neo-black);
+  font-weight: var(--neo-weight-black);
+  font-family: var(--neo-font);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
 }
 
-/* Right Panel */
+.leftPanel .nb-join-btn:hover {
+  transform: translate(4px, 4px);
+  box-shadow: none;
+}
+
 .rightpanel {
   flex: 1;
   display: flex;
@@ -148,27 +251,24 @@
 
 .rightpanel img {
   max-width: 100%;
-  max-height: 80%;
+  max-height: 70vh;
   object-fit: contain;
+  border: var(--neo-border-width) solid var(--neo-black);
+  box-shadow: var(--neo-shadow-lg);
 }
 
-/* Responsive for smaller screens */
 @media (max-width: 900px) {
   .meetContainer {
     flex-direction: column;
-    padding: 20px;
+    padding: 1.5rem;
   }
 
   .leftPanel {
     width: 100%;
-    padding: 20px;
-  }
-
-  .rightpanel {
-    width: 100%;
+    padding: 1.5rem;
   }
 
   .rightpanel img {
-    max-height: 250px;
+    max-height: 280px;
   }
 }

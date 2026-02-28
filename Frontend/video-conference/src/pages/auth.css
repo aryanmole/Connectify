@@ -1,0 +1,111 @@
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: var(--neo-cream);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 2rem;
+  border: var(--neo-border-width) solid var(--neo-black);
+  box-shadow: var(--neo-shadow);
+  background: var(--neo-white);
+}
+
+.auth-title {
+  font-size: 1.75rem;
+  font-weight: var(--neo-weight-black);
+  text-align: center;
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.02em;
+}
+
+.auth-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.auth-tab {
+  flex: 1;
+  padding: 0.6rem 1rem;
+  border: var(--neo-border-width) solid var(--neo-black);
+  box-shadow: var(--neo-shadow-sm);
+  background: var(--neo-cream);
+  font-family: var(--neo-font);
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.15s ease;
+}
+
+.auth-tab:hover {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.auth-tab-active {
+  background: var(--neo-yellow);
+  box-shadow: var(--neo-shadow);
+}
+
+.auth-field {
+  margin-bottom: 1rem;
+}
+
+.auth-field label {
+  display: block;
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 0.35rem;
+}
+
+.auth-field .nb-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: var(--neo-border-width) solid var(--neo-black);
+  box-shadow: var(--neo-shadow-sm);
+  background: var(--neo-white);
+  font-family: var(--neo-font);
+  font-size: 1rem;
+}
+
+.auth-field .nb-input:focus {
+  outline: none;
+  box-shadow: var(--neo-shadow-sm), 0 0 0 2px var(--neo-yellow);
+}
+
+.auth-error {
+  color: var(--neo-red);
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 0.75rem;
+}
+
+.auth-submit {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  margin-top: 0.5rem;
+  font-size: 1rem;
+}
+
+.auth-snackbar {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: 90vw;
+}
+
+.auth-snackbar-close {
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+}

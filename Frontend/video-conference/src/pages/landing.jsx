@@ -12,22 +12,20 @@ export default function LandingPage() {
             </div>
 
             <div className="navList">
-                <p>Join as Guest</p>
-                <p>Register</p>
-                <button>Login</button>
+                <Link to="/auth">Join as Guest</Link>
+                <Link to="/auth">Register</Link>
+                <Link to="/auth">Login</Link>
             </div>
 
         </nav>
 
         <div className="landingMainContainer">
             <div>
-                <h1><span style={{color:"#FF9839"}}>Connect</span> with your loved One's</h1>
+                <h1><span style={{ color: "var(--neo-orange)" }}>Connect</span> with your loved one&apos;s</h1>
 
                 <p>Cover a distance by Connectify Video Call</p>
 
-                 <div role="button">
-                    <Link to={"/auth"}>Get Started</Link>
-                 </div>
+                <Link to="/auth" className="nb-cta">Get Started</Link>
             </div>
 
              <div>

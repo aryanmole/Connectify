@@ -2,19 +2,15 @@ import { io } from "socket.io-client";
 import React, { useRef, useState, useEffect } from 'react';
 
 import '../styles/videomeet.css';
-import TextField from "@mui/material/TextField";
-import Button from "@mui/material/Button";
-import {IconButton} from '@mui/material';
-import VideocamIcon from '@mui/icons-material/Videocam';
-import VideocamOffIcon from '@mui/icons-material/VideocamOff'
-import CallEndIcon from '@mui/icons-material/CallEnd'
-import MicIcon from '@mui/icons-material/Mic'
-import MicOffIcon from '@mui/icons-material/MicOff'
-import ScreenShareIcon from '@mui/icons-material/ScreenShare';
-import StopScreenShareIcon from '@mui/icons-material/StopScreenShare'
-import ChatIcon from '@mui/icons-material/Chat'
-import Badge from '@mui/material/Badge';  
 import { useNavigate } from "react-router-dom";
+import VideocamIcon from '@mui/icons-material/Videocam';
+import VideocamOffIcon from '@mui/icons-material/VideocamOff';
+import CallEndIcon from '@mui/icons-material/CallEnd';
+import MicIcon from '@mui/icons-material/Mic';
+import MicOffIcon from '@mui/icons-material/MicOff';
+import ScreenShareIcon from '@mui/icons-material/ScreenShare';
+import StopScreenShareIcon from '@mui/icons-material/StopScreenShare';
+import ChatIcon from '@mui/icons-material/Chat';
 
 
 const serverUrl = "http://localhost:8000";
@@ -434,17 +430,21 @@ const addMessage = (data, sender, socketIdSender) => {
       
       {askForUsername  === true ?
       
-      <div>
+      <div className="meet-lobby">
       <h2>Enter into lobby</h2>
-        <TextField id="outlined-basic" label="Username" value={username} onChange={e=> setUsername(e.target.value)} variant="outlined" />
-        <Button variant="contained" onClick={connect}>Connect</Button>
-
-
-
-        <div>
-            <video ref={localVideoRef} autoPlay muted></video>
+        <div className="meet-lobby-form">
+          <input
+            type="text"
+            placeholder="Username"
+            value={username}
+            onChange={e => setUsername(e.target.value)}
+            aria-label="Username"
+          />
+          <button type="button" className="nb-btn" onClick={connect}>Connect</button>
         </div>
-
+        <div className="meet-lobby-preview">
+            <video ref={localVideoRef} autoPlay muted playsInline></video>
+        </div>
       </div> : 
       
       <div className='meetVideoContainer'>
@@ -458,8 +458,8 @@ const addMessage = (data, sender, socketIdSender) => {
             <div className='chattingDisplay'>
               {messages.length>0 ? messages.map((item,index)=>{
                 return(
-                  <div style={{marginBottom:"20px"}} key={index}>
-                    <p style={{fontWeight:"bold"}}>{item.sender}</p>
+                  <div style={{ marginBottom: "1rem" }} key={index}>
+                    <p data-sender>{item.sender}</p>
                     <p>{item.data}</p>
                   </div>
               )
@@ -467,40 +467,42 @@ const addMessage = (data, sender, socketIdSender) => {
             </div>
 
             <div className='chattingArea'>
-           
-                <TextField value={message} onChange={(e)=>setMessage(e.target.value)} id="outlined-basic" label="Enter your chat" variant="outlined" />
-                <Button variant="contained" onClick={sendMessage}>Send</Button>
+                <input
+                  type="text"
+                  placeholder="Enter your chat"
+                  value={message}
+                  onChange={(e)=>setMessage(e.target.value)}
+                  aria-label="Chat message"
+                />
+                <button type="button" className="nb-btn" onClick={sendMessage}>Send</button>
             </div>
           </div>
 
         </div> : <></>}
 
         <div className="buttonContainer">
-
-              <IconButton onClick={handleVideo} style={{color:"white" }}>
+              <button type="button" className="nb-meet-btn" onClick={handleVideo} aria-label={video ? "Turn off camera" : "Turn on camera"}>
                   {(video === true) ? <VideocamIcon /> : <VideocamOffIcon />}
-              </IconButton>
+              </button>
 
-              <IconButton onClick={handlecall} style={{color:"red" }}>
-                 <CallEndIcon/>
-              </IconButton>
+              <button type="button" className="nb-meet-btn nb-meet-btn-end" onClick={handlecall} aria-label="End call">
+                 <CallEndIcon />
+              </button>
 
-              <IconButton onClick={handleAudio} style={{color:"white" }}>
+              <button type="button" className="nb-meet-btn" onClick={handleAudio} aria-label={audio ? "Mute microphone" : "Unmute microphone"}>
                  {audio === true ? <MicIcon /> : <MicOffIcon />}
-              </IconButton>
+              </button>
 
-              {screenAvailable === true ?
-              <IconButton onClick={handleScreen} style={{color:"white" }}>
-                {screen === true ? <ScreenShareIcon/> : <StopScreenShareIcon />}
-              </IconButton> :<></>}
+              {screenAvailable === true ? (
+              <button type="button" className="nb-meet-btn" onClick={handleScreen} aria-label={screen ? "Stop share" : "Share screen"}>
+                {screen === true ? <StopScreenShareIcon /> : <ScreenShareIcon />}
+              </button>
+              ) : null}
 
-              <Badge badgeContent ={newMessages} max={999} color='secondary'>
-                  <IconButton onClick={()=> setModal(!showModal)} style={{color:"white" }}>
-                 <ChatIcon/>
-              </IconButton>
-              </Badge>
-              
-
+              <button type="button" className="nb-meet-btn nb-meet-btn-chat" onClick={()=> setModal(!showModal)} aria-label="Toggle chat">
+                 <ChatIcon />
+                 {newMessages > 0 && <span className="nb-badge">{newMessages > 999 ? "999+" : newMessages}</span>}
+              </button>
         </div>
       
       <video className='meetUserVideo' ref={localVideoRef} autoPlay muted></video>

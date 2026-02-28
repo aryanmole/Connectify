@@ -1,13 +1,7 @@
 import React from "react";
-import {
-  CssBaseline,
-  Stack,
-  Paper,
-  TextField,
-  Button,
-  Snackbar,
-} from "@mui/material";
 import { AuthContext } from "../contexts/AuthContext.jsx";
+import "../App.css";
+import "./auth.css";
 
 export default function Authentication() {
   const [username, setUsername] = React.useState("");
@@ -23,10 +17,8 @@ export default function Authentication() {
   const handleAuth = async () => {
     try {
       if (formState === 0) {
-        // LOGIN
         await handleLogin(username, password);
       } else {
-        // REGISTER (correct param order)
         let res = await handleRegister(name, username, password);
         setMessage(res);
         setOpen(true);
@@ -50,107 +42,81 @@ export default function Authentication() {
   };
 
   return (
-    <>
-      <CssBaseline />
-      <Stack
-        alignItems="center"
-        justifyContent="center"
-        sx={{
-          minHeight: "100vh",
-          backgroundImage: `url("https://picsum.photos/1920/1080?${Date.now()}")`,
-          backgroundRepeat: "no-repeat",
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }}
-      >
-        <Paper
-          elevation={6}
-          sx={{
-            p: 4,
-            width: "100%",
-            maxWidth: 400,
-            borderRadius: 2,
-            backgroundColor: "rgba(255, 255, 255, 0.85)",
-            backdropFilter: "blur(5px)",
-          }}
-        >
-          {/* Sign In / Sign Up Toggle */}
-          <Stack direction="row" spacing={1} justifyContent="center" mb={2}>
-            <Button
-              variant={formState === 0 ? "contained" : "outlined"}
-              onClick={() => setFormState(0)}
-              fullWidth
-            >
-              Sign In
-            </Button>
-            <Button
-              variant={formState === 1 ? "contained" : "outlined"}
-              onClick={() => setFormState(1)}
-              fullWidth
-            >
-              Sign Up
-            </Button>
-          </Stack>
+    <div className="auth-page">
+      <div className="auth-card nb-card">
+        <h1 className="auth-title">Connectify</h1>
 
-          {/* Name field (Sign Up only) */}
-          {formState === 1 && (
-            <TextField
-              margin="normal"
-              required
-              fullWidth
+        <div className="auth-tabs">
+          <button
+            type="button"
+            className={`auth-tab ${formState === 0 ? "auth-tab-active" : ""}`}
+            onClick={() => setFormState(0)}
+          >
+            Sign In
+          </button>
+          <button
+            type="button"
+            className={`auth-tab ${formState === 1 ? "auth-tab-active" : ""}`}
+            onClick={() => setFormState(1)}
+          >
+            Sign Up
+          </button>
+        </div>
+
+        {formState === 1 && (
+          <div className="auth-field">
+            <label htmlFor="fullName">Full Name</label>
+            <input
               id="fullName"
-              label="Full Name"
+              type="text"
+              className="nb-input"
               value={name}
               onChange={(e) => setName(e.target.value)}
+              placeholder="Full Name"
             />
-          )}
+          </div>
+        )}
 
-          {/* Username */}
-          <TextField
-            margin="normal"
-            required
-            fullWidth
+        <div className="auth-field">
+          <label htmlFor="username">Username</label>
+          <input
             id="username"
-            label="Username"
+            type="text"
+            className="nb-input"
             value={username}
-            autoFocus={formState !== 1}
             onChange={(e) => setUsername(e.target.value)}
+            placeholder="Username"
+            autoFocus={formState !== 1}
           />
+        </div>
 
-          {/* Password */}
-          <TextField
-            margin="normal"
-            required
-            fullWidth
+        <div className="auth-field">
+          <label htmlFor="password">Password</label>
+          <input
             id="password"
-            label="Password"
             type="password"
+            className="nb-input"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
+            placeholder="Password"
           />
+        </div>
 
-          {/* Error display */}
-          <p style={{ color: "red" }}>{error}</p>
+        {error && <p className="auth-error">{error}</p>}
 
-          <Button
-            variant="contained"
-            color="primary"
-            fullWidth
-            sx={{ mt: 2, mb: 1 }}
-            onClick={handleAuth}
-          >
-            {formState === 0 ? "Login" : "Register"}
-          </Button>
-        </Paper>
+        <button type="button" className="auth-submit nb-btn" onClick={handleAuth}>
+          {formState === 0 ? "Login" : "Register"}
+        </button>
+      </div>
 
-        {/* Snackbar for success or error messages */}
-        <Snackbar
-          open={open}
-          autoHideDuration={4000}
-          onClose={handleClose}
-          message={error || message}
-        />
-      </Stack>
-    </>
+      {open && (
+        <div className="auth-snackbar nb-card" role="alert">
+          <p>{error || message}</p>
+          <button type="button" className="auth-snackbar-close nb-btn" onClick={handleClose}>
+            Close
+          </button>
+        </div>
+      )}
+    </div>
   );
 }

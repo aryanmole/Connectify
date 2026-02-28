@@ -1,60 +1,217 @@
-.meetVideoContainer{
-    position: relative;
-    height: 100vh;
-    background: #030f41;
+/* Video Meet - Neo-Brutalism */
+
+.meetVideoContainer {
+  position: relative;
+  height: 100vh;
+  background: var(--neo-black);
 }
 
-.meetVideoContainer > .meetUserVideo{
-   position: absolute;
-   bottom:10vh;
-   height: 25vh;
-   width: auto;
-   left: 0px;
-   border-radius: 20px;
+.meetVideoContainer > .meetUserVideo {
+  position: absolute;
+  bottom: 12vh;
+  height: 22vh;
+  width: auto;
+  left: 1rem;
+  border: var(--neo-border-width) solid var(--neo-white);
+  box-shadow: var(--neo-shadow);
 }
 
-.buttonContainer{
-    position: absolute;
-   width: 100vw;
-   bottom: 0;
-   text-align: center;
-   align-items: center;
+.buttonContainer {
+  position: absolute;
+  width: 100vw;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  background: var(--neo-black);
+  border-top: var(--neo-border-width) solid var(--neo-white);
 }
 
-.buttonContainer svg{
-    font-size:3rem;
-}
-.conferenceView{
-    display: flex;
-    padding: 10px;
-    gap: 10px;
-}
-
-.conferenceView video{
-    width:40vw;
-    height: 20vh;
-    min-width:30vw;
-    border-radius: 10px;
-    
+.buttonContainer .nb-meet-btn {
+  width: 56px;
+  height: 56px;
+  border: var(--neo-border-width) solid var(--neo-black);
+  box-shadow: var(--neo-shadow-sm);
+  background: var(--neo-cream);
+  color: var(--neo-black);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
 }
 
-.chatRoom{
-    position:absolute;
-    height:90vh;
-    right: 0;
-    background: #fff;
-    border-radius: 10px;
-    width: 30vw;
-    bottom: 10vh;
-    padding: 20px;
+.buttonContainer .nb-meet-btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: none;
 }
 
-.chatContainer{
-    position: relative;
-    height:100%
-}
-.chattingArea{
-    position: absolute;
-    bottom: 0;
+.buttonContainer .nb-meet-btn.nb-meet-btn-end {
+  background: var(--neo-red);
+  color: var(--neo-white);
+  border-color: var(--neo-black);
 }
 
+.buttonContainer .nb-meet-btn.nb-meet-btn-chat {
+  position: relative;
+}
+
+.buttonContainer .nb-meet-btn svg {
+  font-size: 1.75rem;
+}
+
+.buttonContainer .nb-meet-btn .nb-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  background: var(--neo-yellow);
+  color: var(--neo-black);
+  border: 2px solid var(--neo-black);
+  border-radius: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.conferenceView {
+  display: flex;
+  padding: 1rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.conferenceView video {
+  width: 40vw;
+  min-width: 280px;
+  height: 20vh;
+  min-height: 160px;
+  border: var(--neo-border-width) solid var(--neo-white);
+  box-shadow: var(--neo-shadow);
+  object-fit: cover;
+}
+
+.chatRoom {
+  position: absolute;
+  height: 85vh;
+  right: 1rem;
+  bottom: 12vh;
+  width: 320px;
+  max-width: 90vw;
+  padding: 1.25rem;
+  background: var(--neo-white);
+  border: var(--neo-border-width) solid var(--neo-black);
+  box-shadow: var(--neo-shadow-lg);
+}
+
+.chatContainer {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.chatContainer h1 {
+  font-size: 1.25rem;
+  font-weight: var(--neo-weight-black);
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.02em;
+}
+
+.chattingDisplay {
+  flex: 1;
+  overflow-y: auto;
+  margin-bottom: 1rem;
+  padding-right: 0.5rem;
+}
+
+.chattingDisplay p {
+  font-size: 0.9rem;
+  margin-bottom: 0.25rem;
+}
+
+.chattingDisplay [data-sender] {
+  font-weight: 700;
+}
+
+.chattingArea {
+  display: flex;
+  gap: 0.5rem;
+  align-items: stretch;
+}
+
+.chattingArea input {
+  flex: 1;
+  padding: 0.6rem 0.75rem;
+  border: var(--neo-border-width) solid var(--neo-black);
+  box-shadow: var(--neo-shadow-sm);
+  font-family: var(--neo-font);
+  font-size: 0.95rem;
+}
+
+.chattingArea input:focus {
+  outline: none;
+  box-shadow: var(--neo-shadow-sm), 0 0 0 2px var(--neo-yellow);
+}
+
+.chattingArea .nb-btn {
+  padding: 0.6rem 1rem;
+  font-size: 0.9rem;
+}
+
+/* Lobby (pre-join) - Neo-Brutalism */
+.meet-lobby {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: var(--neo-cream);
+  gap: 1.5rem;
+}
+
+.meet-lobby h2 {
+  font-size: 1.5rem;
+  font-weight: var(--neo-weight-black);
+  letter-spacing: -0.02em;
+}
+
+.meet-lobby .meet-lobby-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: center;
+}
+
+.meet-lobby input {
+  padding: 0.75rem 1rem;
+  min-width: 260px;
+  border: var(--neo-border-width) solid var(--neo-black);
+  box-shadow: var(--neo-shadow-sm);
+  font-family: var(--neo-font);
+  font-size: 1rem;
+}
+
+.meet-lobby input:focus {
+  outline: none;
+  box-shadow: var(--neo-shadow-sm), 0 0 0 2px var(--neo-yellow);
+}
+
+.meet-lobby .nb-btn {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+}
+
+.meet-lobby .meet-lobby-preview video {
+  max-width: 320px;
+  border: var(--neo-border-width) solid var(--neo-black);
+  box-shadow: var(--neo-shadow);
+}

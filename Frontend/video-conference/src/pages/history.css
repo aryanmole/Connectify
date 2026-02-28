@@ -1,0 +1,67 @@
+.history-page {
+  min-height: 100vh;
+  padding: 1.5rem;
+  background: var(--neo-cream);
+}
+
+.history-back {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  color: var(--neo-black);
+  margin-bottom: 1.5rem;
+}
+
+.history-title {
+  font-size: 1.75rem;
+  font-weight: var(--neo-weight-black);
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.02em;
+}
+
+.history-loading,
+.history-error {
+  padding: 2rem;
+  text-align: center;
+  max-width: 400px;
+  margin: 2rem auto;
+}
+
+.history-empty {
+  font-weight: 600;
+  color: var(--neo-text-muted);
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 480px;
+}
+
+.history-card {
+  padding: 1.25rem;
+  border: var(--neo-border-width) solid var(--neo-black);
+  box-shadow: var(--neo-shadow);
+  background: var(--neo-white);
+}
+
+.history-card-code {
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 0.35rem;
+}
+
+.history-card-date {
+  font-size: 0.9rem;
+  color: var(--neo-text-muted);
+  margin-bottom: 0.75rem;
+}
+
+.history-card-join {
+  display: inline-block;
+  text-decoration: none;
+  color: var(--neo-black);
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+}
