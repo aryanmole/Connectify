@@ -20,14 +20,14 @@ const login=async(req,res)=>{
         }
 
         if(await bcrypt.compare(password,user.password)){
-            let token=crypto.randomBytes(20).toString("hex")
+            let token=crypto.randomBytes(20).toString("hex") //might give o/p in this format "a3f9c1e4b7d82f6a9c0e1d4b5f7a8c2d3e4f6a1b"
 
             user.token=token;
             await user.save();
-           return res.status(httpStatus.OK).json({
-  token: token,
-  user: { name: user.name, username: user.username }
-});
+           return res.status(httpStatus.OK).json({ // you can also use res.status(200) , it gives token and user detail in JSON format
+                    token: token,
+                    user: { name: user.name, username: user.username }
+            });
         }
 
     }catch(e){
@@ -60,19 +60,19 @@ const register=async(req,res)=>{
 }
 
 const getUserHistory=async(req,res)=>{
-    const {token}=req.query;
+    const {token}=req.query; //takes token from user
 
     try{
         const user=await User.findOne({token:token})
-        const meetings=await Meeting.find({user_id:user.username})
-        res.json(meetings)
+        const meetings=await Meeting.find({user_id:user.username}) //gives all meeting created by user
+        res.json(meetings) //sends data to user
     }catch (e){
         res.json({message:`Something went wrong ${e}`})
     }
 }
 
 const addToHistory= async(req,res)=>{
-    const {token,meeting_code}=req.body;
+    const {token,meeting_code}=req.body;//takes token ,meetingcode from user, verifies it from db then creates new history
 
     try{
         const user=await User.findOne({token:token});
