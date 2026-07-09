@@ -3,6 +3,7 @@ import { Server } from "socket.io";
 let connections = {}; //tracks which user are in the room like { "room1": [socketId1, socketId2],"room2": [socketId3] }
 let messages = {}; //Stores chat history per room like {"room1": [{ sender, data, socket-id-sender }]}
 let timeOnline = {}; //Tracks when user joined { socketId1: Date }
+let userNames = {}; // Maps socket IDs to display names
 
 export const connectToSocket = (server) => { //initailize socket.io server
   const io = new Server(server,{
@@ -20,13 +21,29 @@ export const connectToSocket = (server) => { //initailize socket.io server
     console.log("Something connected");
 
 
-    socket.on("join-call", (path) => { //"join-call" built-in event in Socket.io 
+    socket.on("join-call", (path, username) => { //"join-call" built-in event in Socket.io 
       if (connections[path] === undefined) { //Create room if not exists
         connections[path] = []; 
       }
       connections[path].push(socket.id);//Add user to room
 
       timeOnline[socket.id] = new Date();//Track join time
+      userNames[socket.id] = username || "Guest";
+
+      // Share existing participants with the newcomer
+      for (let a = 0; a < connections[path].length; a++) {
+        const existingId = connections[path][a];
+        if (existingId !== socket.id && userNames[existingId]) {
+          io.to(socket.id).emit("participant-info", existingId, userNames[existingId]);
+        }
+      }
+
+      // Notify room about the new participant's display name
+      for (let a = 0; a < connections[path].length; a++) {
+        if (connections[path][a] !== socket.id) {
+          io.to(connections[path][a]).emit("participant-info", socket.id, userNames[socket.id]);
+        }
+      }
 
       for (let a = 0; a < connections[path].length; a++) { //Sends to all users:Who joined (socket.id) Current users list
         io.to(connections[path][a]).emit("user-joined", socket.id,connections[path]);
@@ -85,7 +102,13 @@ export const connectToSocket = (server) => { //initailize socket.io server
       }
     });
 
+    socket.on("leave-call", () => {
+      delete userNames[socket.id];
+      socket.disconnect();
+    });
+
     socket.on("disconnect", () => { //when user disconnects
+      delete userNames[socket.id];
       let key;
       const diffTime = Math.abs(timeOnline[socket.id] - new Date()); // calculate how long user was connected
 
