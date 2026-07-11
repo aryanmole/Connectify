@@ -14,7 +14,7 @@ export const registerLimiter=rateLimit({
 
 export const loginLimiter=rateLimit({
     windowMs:60*1000*15,
-    max:5,
+    max:150,
     standardHeaders:true,
     legacyHeaders:false,
     message:{
