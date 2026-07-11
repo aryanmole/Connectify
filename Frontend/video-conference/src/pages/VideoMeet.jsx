@@ -12,8 +12,9 @@ import ScreenShareIcon from "@mui/icons-material/ScreenShare";
 import StopScreenShareIcon from "@mui/icons-material/StopScreenShare";
 import ChatIcon from "@mui/icons-material/Chat";
 import ParticipantVideo from "../components/ParticipantVideo";
+import server from "../environment";
 
-const serverUrl = "http://localhost:8000";
+const serverUrl = server;
 const SESSION_KEY = "zoom-meeting-session";
 
 const connections = {};
